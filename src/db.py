@@ -11,11 +11,11 @@ def connect():
     return conn
 
 def select(sql, params=()):
-    conn = connect()
     try:
-        with conn.cursor() as cur:
-            cur.execute(sql, params)
-            rows = cur.fetchall()
+        conn = connect()
+        cur = conn.cursor()
+        cur.execute(sql, params)
+        rows = cur.fetchall()
         return rows
     finally:
         conn.close()
@@ -29,10 +29,10 @@ def select_one(sql, params=()):
 
 
 def execute(sql, params=()):
-    conn = connect()
     try:
-        with conn.cursor() as cur:
-            cur.execute(sql, params)
+        conn = connect()
+        cur = conn.cursor()
+        cur.execute(sql, params)
         conn.commit()
     except Exception:
         conn.rollback()
