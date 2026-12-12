@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="center">Show Data</h1>
+    
+    <section class="data-section">
+        <h2 class="center">Table 1: Gameplay Logs</h2>
+
+        
+        {% if gameplay_logs|length == 0 %}
+            <p class="center">No gameplay logs available.</p>
+        {% else %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Created At</th>
+                        <th>Anonymous ID</th>
+                        <th>Game Level</th>
+                        <th>Concept Difficulty</th>
+                        <th>Score Delta</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in gameplay_logs %}
+                    <tr>
+                        <td>{{ log.created_at }}</td>
+                        <td>{{ log.anonymous_id }}</td>
+                        <td>{{ log.game_level }}</td>
+                        <td>{{ log.concept_difficulty }}</td>
+                        <td>{{ log.score_delta }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <h3>Max Logs to Show</h3>
+            <form action="{{ url_for('dashboard') }}" method="GET">
+                <input type="number" name="max_showdata" placeholder="Enter Maximum Number of Logs to Show">
+                <button type="submit">Show</button>
+            </form>
+        {% endif %}
+    </section>
+
+
+{% endblock %}
+
+    

@@ -1,0 +1,99 @@
+@charset "utf-8";
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #3B2D4A;
+}
+
+.center {
+    text-align: center;
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    border-left: 1px solid #9370db;
+    border-right: 1px solid #9370db;
+    background-color: #f8f8ff;
+}
+
+
+header {
+    background-color: #e6e6fa;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    color: #3B2D4A;
+    font-weight: bold;
+}
+
+header nav ul {
+    list-style-type: none;
+    margin: 15px 0 0 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+header nav ul li {
+    margin: 0 15px;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: #9370db;
+    text-decoration: underline;
+}
+
+
+main {
+    padding: 20px;
+    min-height: calc(100vh - 120px); /* Adjust based on header and footer height */
+}
+
+footer {
+    background-color: #e6e6fa;
+    padding: 10px;
+    text-align: center;
+    bottom: 0;
+    width: 100%;
+}
+
+.data-section {
+    margin-bottom: 40px;
+}
+
+.data-section form {
+    margin-bottom: 20px;
+}
+
+.data-section form button {
+    background-color: #9370db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.data-section .table-striped thead th {
+    background-color: #9370db;
+    color: white;
+}
+
+.data-section .table-striped tbody td {
+    background-color: #f8f8ff;
+}
+
+.data-section form input {
+    padding: 10px;
+    margin-right: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}

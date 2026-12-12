@@ -1,0 +1,1 @@
+console.log('準備完了(script.js)');
