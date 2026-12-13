@@ -1,8 +1,48 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h1>Dashboard</h1>
-    <p>Welcome to the dashboard!</p>
-{% endblock %}
+<style>
+    .dashboard-summary { max-width: 900px; margin: 0 auto; }
+    .dashboard-summary h1, .dashboard-summary h2, .dashboard-summary h3 { color: #56368a; }
+    .dashboard-summary section { margin: 1.25rem 0; padding: 1.25rem; border: 1px solid #e6def3; border-radius: 12px; background: #fbf9fe; }
+    .dashboard-summary .dashboard-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .dashboard-summary .dashboard-links a { display: inline-block; padding: .6rem 1rem; border-radius: 8px; background: #7046a5; color: white; text-decoration: none; }
+    .dashboard-summary .dashboard-links a:hover { background: #56368a; }
+</style>
 
-    
+<div class="dashboard-summary">
+    <h1>学習すごろく分析</h1>
+    <p>ゲームのプレイ記録をもとに、学年や専門用語の難易度がスコアにどう関係するかを確認するためのページです。</p>
+
+    <section>
+        <h2>分析の目的</h2>
+        <p>プレイ開始からの時間と、専門用語の難易度・スコアの変化を分析します。ログは匿名ユーザーごとにまとめて確認します。</p>
+        <ul>
+            <li><strong>x:</strong> 専門用語の難易度</li>
+            <li><strong>y:</strong> スコア変化の累積</li>
+            <li><strong>t:</strong> そのユーザーの最初の記録からの経過時間</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>確認すること</h2>
+        <h3>1. 難易度とスコアの関係（x と y）</h3>
+        <p>専門用語の難易度が高いとき、スコアも高くなる傾向があるかを確認します。</p>
+        <h3>2. 経過時間と難易度の関係（t と x）</h3>
+        <p>プレイを続けるにつれて、実際に取り組む用語の難易度が変化するかを確認します。</p>
+    </section>
+
+    <section>
+        <h2>記録するデータ</h2>
+        <p>各プレイ記録には、日時、匿名ユーザーID、ゲームレベル、専門用語の難易度、スコアの変化を保存します。ゲームレベルは小学生・中学生・高校生を想定しています。</p>
+    </section>
+
+    <section>
+        <h2>ページ</h2>
+        <div class="dashboard-links">
+            <a href="{{ url_for('showdata') }}">Show Data</a>
+            <a href="{{ url_for('analyze_gameplay_logs_route') }}">Analyze Gameplay Logs</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

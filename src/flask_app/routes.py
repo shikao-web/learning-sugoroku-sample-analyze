@@ -1,5 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, abort
 from src.database.db import select, select_one, execute
+from src.analyze.gameplay_log import analyze_gameplay_logs
+
 
 flask_app = Flask(
     __name__,
@@ -34,16 +36,16 @@ def showdata():
 @flask_app.route("/edit_log/<table>/<int:log_id>", methods=["GET", "POST"])
 def edit_log(table, log_id):
     if request.method == "POST":
-        created_at = request.form.get("created_at")
-        anonymous_id = request.form.get("anonymous_id")
-        game_level = request.form.get("game_level")
-        concept_difficulty = request.form.get("concept_difficulty")
-        score_delta = request.form.get("score_delta")
-
-        execute(
-            "UPDATE ? SET created_at = ?, anonymous_id = ?, game_level = ?, concept_difficulty = ?, score_delta = ? WHERE id = ?",
-            (table, created_at, anonymous_id, game_level, concept_difficulty, score_delta, log_id)
-        )
+        if table == "gameplay_logs":
+            created_at = request.form.get("created_at")
+            anonymous_id = request.form.get("anonymous_id")
+            game_level = request.form.get("game_level")
+            concept_difficulty = request.form.get("concept_difficulty")
+            score_delta = request.form.get("score_delta")
+            execute(
+                "UPDATE gameplay_logs SET created_at = ?, anonymous_id = ?, game_level = ?, concept_difficulty = ?, score_delta = ? WHERE id = ?",
+                (created_at, anonymous_id, game_level, concept_difficulty, score_delta, log_id)
+            )
         return redirect(url_for("showdata"))
     else:
         if table == "gameplay_logs":
@@ -59,3 +61,8 @@ def delete_log(table, log_id):
         execute("DELETE FROM gameplay_logs WHERE id = ?", (log_id,))
     return redirect(url_for("showdata"))
 
+
+@flask_app.route("/analyze_gameplay_logs")
+def analyze_gameplay_logs_route():
+    analyze_result = analyze_gameplay_logs()
+    return render_template("analyze_gameplay_logs.html", analyze_result=analyze_result)
