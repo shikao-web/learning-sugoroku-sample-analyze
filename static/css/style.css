@@ -7,6 +7,12 @@ body {
     background-color: #3B2D4A;
 }
 
+a {
+    text-decoration: none;
+    color: #9370db;
+    text-decoration: underline;
+}
+
 .center {
     text-align: center;
 }
@@ -45,13 +51,6 @@ header nav ul {
 header nav ul li {
     margin: 0 15px;
 }
-
-header nav ul li a {
-    text-decoration: none;
-    color: #9370db;
-    text-decoration: underline;
-}
-
 
 main {
     padding: 20px;

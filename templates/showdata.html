@@ -18,6 +18,8 @@
                         <th>Game Level</th>
                         <th>Concept Difficulty</th>
                         <th>Score Delta</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -28,6 +30,8 @@
                         <td>{{ log.game_level }}</td>
                         <td>{{ log.concept_difficulty }}</td>
                         <td>{{ log.score_delta }}</td>
+                        <td><a href="{{ url_for('edit_log', table='gameplay_logs', log_id=log.id) }}">Edit</a></td>
+                        <td><a href="{{ url_for('delete_log', table='gameplay_logs', log_id=log.id) }}">Delete</a></td>
                     </tr>
                     {% endfor %}
                 </tbody>
