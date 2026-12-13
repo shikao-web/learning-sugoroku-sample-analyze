@@ -7,6 +7,25 @@ body {
     background-color: #3B2D4A;
 }
 
+h1{
+    font-size: 2em;
+}
+
+h2{
+    font-size: 1.5em;
+}
+
+h3{
+    font-size: 1.2em;
+}
+
+h4{
+    font-size: 1em;
+}
+
+
+
+
 a {
     text-decoration: none;
     color: #9370db;

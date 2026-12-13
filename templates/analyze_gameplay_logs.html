@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <style>
+        .analysis-player { margin: 1.5rem 0; padding: 1.25rem; border: 1px solid #e6def3; border-radius: 12px; }
+        .analysis-player h2, .analysis-chart h3 { color: #56368a; }
+        .analysis-player p, .analysis-chart p { color: #6c757d; }
+        .analysis-chart { margin-top: 1rem; padding: 1rem; border-radius: 10px; background: #fbf9fe; }
+        .analysis-chart canvas { display: block; width: 100%; height: 300px; }
+    </style>
+
+    <h1>Analysis Results</h1>
+    {% for result in analyze_result %}
+        <article class="analysis-player">
+            <h2>Play {{ loop.index }}</h2>
+            <script type="application/json" class="analysis-graph-data">{{ result.graph | tojson }}</script>
+
+            <section class="analysis-chart">
+                <h3>1. x and y relationship</h3>
+                <p>xとyの関係より、狙った通りに専門用語・概念をスコアに反映できたのか。</p>
+                <canvas class="xy-chart" role="img" aria-label="Graph of x and y"></canvas>
+            </section>
+            <section class="analysis-chart">
+                <h3>2. t and x relationship</h3>
+                <p>tとxの関係より、利用者は実際にゲームを通して専門用語・概念を学べたのか。</p>
+                <canvas class="tx-chart" role="img" aria-label="Graph of t and x"></canvas>
+            </section>
+        </article>
+    {% else %}
+        <p>No gameplay logs to analyze.</p>
+    {% endfor %}
+{% endblock %}
+
+    
