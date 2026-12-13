@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Edit Log</h1>
+<p>This is the edit log page.</p>
+
+{% if table == 'gameplay_logs' %}
+    <h2>Edit Gameplay Log</h2>
+    <form action="{{ url_for('edit_log', table='gameplay_logs', log_id=log_id) }}" method="POST">
+        <label for="created_at">Created At:</label>
+        <input type="text" id="created_at" name="created_at" value="{{ current_row.created_at }}" required><br><br>
+
+        <label for="anonymous_id">Anonymous ID:</label>
+        <input type="text" id="anonymous_id" name="anonymous_id" value="{{ current_row.anonymous_id }}" required><br><br>
+
+        <label for="game_level">Game Level:</label>
+        <input type="text" id="game_level" name="game_level" value="{{ current_row.game_level }}" required><br><br>
+
+        <label for="concept_difficulty">Concept Difficulty:</label>
+        <input type="text" id="concept_difficulty" name="concept_difficulty" value="{{ current_row.concept_difficulty }}" required><br><br>
+
+        <label for="score_delta">Score Delta:</label>
+        <input type="number" id="score_delta" name="score_delta" value="{{ current_row.score_delta }}" required><br><br>
+
+        <button type="submit">Update Log</button>
+    </form>
+
+{% else %}
+    <p>Invalid table name.</p>
+{% endif %}
+
+
+{% endblock %}

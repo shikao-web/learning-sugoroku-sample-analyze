@@ -21,3 +21,12 @@ pip install -r requirements.txt
 4. hello.pyを実行して動作確認する
 
 
+## 2. 実行方法
+1. ターミナルで以下のコマンドを実行する
+```bash
+uvicorn src.main:app --reload
+```
+
+2. 表示されたURLにブラウザでアクセスする
+
+3. Unity側のログを取得する際はこのサーバーアプリケーションが動いたままの状態にする
