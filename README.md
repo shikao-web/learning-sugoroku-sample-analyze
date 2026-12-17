@@ -18,7 +18,10 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
-4. hello.pyを実行して動作確認する
+
+4. `.env.example`ファイルをコピーしてファイル名を`.env`とし、sqlite3のデータベースパスを設定する。
+
+5. hello.pyを実行して動作確認する
 
 
 ## 2. 実行方法
