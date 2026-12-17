@@ -1,5 +1,16 @@
 # learning-sugoroku-sample-analyze
 
+## 学習すごろくのスコア分析
+
+依存関係を入れたあと、このリポジトリのルートで実行します。
+
+```powershell
+$env:DATABASE_PATH = ".\data\sugoroku.sqlite3"
+.\.venv\Scripts\python.exe -m uvicorn src.main:app --host 127.0.0.1 --port 8000
+```
+
+ブラウザーで `http://127.0.0.1:8000/scores` を開くと、ゲームで登録されたプレイヤーを選んでスコア推移を表示できます。SQLite のテーブルは初回アクセス時に作られます。別の環境にスコア履歴も移す場合は、サーバーを停止してから SQLite ファイルをコピーし、移動先の `DATABASE_PATH` を設定してください。
+
 ## 1. 環境構築手順（Windows | PowerShell）
 1. 適当なディレクトリで以下のコマンドを実行する。
 ```bash
