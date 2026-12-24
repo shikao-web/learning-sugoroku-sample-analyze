@@ -11,7 +11,27 @@ flask_app = Flask(
 
 @flask_app.route("/")
 def home():
-    return redirect(url_for("dashboard"))
+    return redirect(url_for("score_history"))
+
+
+@flask_app.route("/scores")
+def score_history():
+    players = select("SELECT id, name FROM players ORDER BY name")
+    player_id = request.args.get("player", type=int)
+    scores = select(
+        "SELECT score, played_at FROM game_scores WHERE player_id = ? ORDER BY rowid",
+        (player_id,),
+    ) if player_id is not None else []
+    values = [row["score"] for row in scores]
+    low, high = min(values + [0]), max(values + [1])
+    points = [
+        (60 + 560 * index / max(1, len(values) - 1), 195 - 165 * (value - low) / (high - low))
+        for index, value in enumerate(values)
+    ]
+    return render_template(
+        "scores.html", players=players, player_id=player_id, scores=scores,
+        points=points, low=low, high=high,
+    )
 
 @flask_app.route("/dashboard")
 def dashboard():

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学習すごろく — スコア推移</title>
+<style>
+  body { font: 1rem system-ui, sans-serif; margin: 2rem auto; padding: 0 1rem; max-width: 48rem; color: #183138; }
+  form { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+  select, button { font: inherit; padding: .4rem; }
+  svg { width: 100%; margin-top: 1rem; background: #edf7f6; border-radius: .5rem; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { text-align: left; padding: .5rem; border-bottom: 1px solid #cbdcde; }
+</style>
+<h1>スコア推移</h1>
+<form method="get">
+  <label for="player">プレイヤー</label>
+  <select id="player" name="player" required>
+    <option value="">名前を選ぶ</option>
+    {% for player in players %}
+      <option value="{{ player.id }}" {% if player.id == player_id %}selected{% endif %}>{{ player.name }}</option>
+    {% endfor %}
+  </select>
+  <button>表示</button>
+</form>
+{% if scores %}
+<svg viewBox="0 0 650 230" role="img" aria-label="プレイ順のスコア推移">
+  <path d="M60 30 V195 H620" fill="none" stroke="#607980"/>
+  <text x="8" y="35">{{ high }}</text><text x="8" y="200">{{ low }}</text>
+  <polyline points="{% for x, y in points %}{{ x }},{{ y }} {% endfor %}" fill="none" stroke="#087f75" stroke-width="3"/>
+  {% for x, y in points %}<circle cx="{{ x }}" cy="{{ y }}" r="4" fill="#087f75"><title>{{ loop.index }}回目: {{ scores[loop.index0].score }}</title></circle>{% endfor %}
+  <text x="60" y="220">1回目</text><text x="570" y="220">{{ scores|length }}回目</text>
+</svg>
+<table><thead><tr><th>回</th><th>スコア</th><th>終了日時（UTC）</th></tr></thead>
+<tbody>{% for result in scores %}<tr><td>{{ loop.index }}</td><td>{{ result.score }}</td><td>{{ result.played_at }}</td></tr>{% endfor %}</tbody></table>
+{% elif player_id %}
+<p>まだプレイ記録がありません。</p>
+{% else %}
+<p>プレイヤーを選ぶと、プレイごとの結果が表示されます。</p>
+{% endif %}
+<p><a href="{{ url_for('dashboard') }}">既存のログ分析</a></p>
+</html>
